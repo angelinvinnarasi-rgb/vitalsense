@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>VitalSense Signup</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+background:url("https://images.unsplash.com/photo-1581594693702-fbdc51b2763b") no-repeat center center/cover;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:'Segoe UI', sans-serif;
+}
+
+/* Signup Box */
+
+.signup-box{
+background:rgba(0,0,0,0.9);
+padding:45px;
+border-radius:15px;
+color:white;
+text-align:center;
+box-shadow:0 0 30px #00e5ff;
+width:350px;
+animation:fadeIn 1s ease;
+}
+
+/* Animation */
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+/* Title */
+
+h2{
+color:#00e5ff;
+margin-bottom:5px;
+}
+
+.subtitle{
+font-size:14px;
+color:#ccc;
+margin-bottom:20px;
+}
+
+/* Inputs */
+
+input{
+width:85%;
+padding:12px;
+margin:10px;
+border-radius:8px;
+border:none;
+font-size:14px;
+outline:none;
+}
+
+/* Button */
+
+button{
+padding:12px 25px;
+background:#00e5ff;
+color:black;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+transition:0.3s;
+}
+
+button:hover{
+background:#00bcd4;
+transform:scale(1.05);
+}
+
+/* Messages */
+
+.error{
+color:#ff5252;
+margin-top:10px;
+font-weight:bold;
+}
+
+.success{
+color:#00e676;
+margin-top:10px;
+font-weight:bold;
+}
+
+/* Link */
+
+.back{
+margin-top:15px;
+display:block;
+color:#ff9800;
+text-decoration:none;
+font-size:14px;
+}
+
+.back:hover{
+text-decoration:underline;
+}
+
+</style>
+
+<script>
+// Auto hide messages safely
+window.onload = function(){
+    let msg = document.getElementById("successMsg");
+    if(msg){
+        setTimeout(() => msg.style.display = "none", 3000);
+    }
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="signup-box">
+
+<h2>📝 VitalSense</h2>
+<p class="subtitle">Create your account</p>
+
+<form method="POST" action="/signup">
+
+<input type="text" name="username" placeholder="Username" required>
+
+<input type="password" name="password" placeholder="Password" required>
+
+<button type="submit">Create Account</button>
+
+</form>
+
+<!-- SUCCESS MESSAGE -->
+{% if success %}
+<p id="successMsg" class="success">✅ {{ success }}</p>
+{% endif %}
+
+<!-- ERROR MESSAGE -->
+{% if error %}
+<p class="error">❌ {{ error }}</p>
+{% endif %}
+
+<a href="/login" class="back">⬅ Back to Login</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>VitalSense Records</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Segoe UI', sans-serif;
+background:url("https://images.unsplash.com/photo-1579154204601-01588f351e67") no-repeat center center/cover;
+background-attachment:fixed;
+color:white;
+text-align:center;
+}
+
+/* Container */
+
+.container{
+background:rgba(0,0,0,0.9);
+margin:40px auto;
+padding:30px;
+width:95%;
+border-radius:15px;
+box-shadow:0 0 25px #ff5722;
+}
+
+/* Title */
+
+h1{
+color:#ff7043;
+}
+
+/* Scroll */
+
+.table-box{
+overflow-x:auto;
+}
+
+/* Table */
+
+table{
+width:100%;
+background:white;
+color:black;
+border-collapse:collapse;
+margin-top:20px;
+border-radius:10px;
+overflow:hidden;
+}
+
+th{
+background:#ff5722;
+color:white;
+}
+
+th,td{
+padding:10px;
+border:1px solid #ddd;
+font-size:13px;
+text-align:center;
+}
+
+tr:hover{
+background:#ffe0b2;
+}
+
+/* Status Colors */
+
+.mild{ color:#00e676; font-weight:bold; }
+.moderate{ color:#ff9800; font-weight:bold; }
+.severe{ color:#ff1744; font-weight:bold; }
+
+/* Boolean */
+
+.yes{ color:#00e676; font-weight:bold; }
+.no{ color:#ff1744; font-weight:bold; }
+
+/* Buttons */
+
+button{
+padding:8px 14px;
+background:#ff1744;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#d50000;
+}
+
+/* Back */
+
+.back-btn{
+margin-top:20px;
+background:#00e5ff;
+color:black;
+}
+
+/* Empty */
+
+.empty{
+margin-top:20px;
+font-size:18px;
+color:#ccc;
+}
+
+</style>
+
+<script>
+function confirmDelete(id){
+    if(confirm("Are you sure you want to delete this record?")){
+        window.location.href = "/delete/" + id;
+    }
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🔥 VitalSense Patient Records</h1>
+
+{% if records|length == 0 %}
+<p class="empty">⚠ No records found</p>
+{% else %}
+
+<div class="table-box">
+
+<table>
+
+<tr>
+<th>#</th>
+<th>ID</th>
+<th>Age</th>
+<th>Gender</th>
+<th>Weight</th>
+<th>Diabetes</th>
+<th>Hypertension</th>
+<th>Creatinine</th>
+<th>Urea</th>
+<th>Potassium</th>
+<th>Hemoglobin</th>
+<th>Kt/V</th>
+<th>URR</th>
+<th>Status</th>
+<th>Date</th>
+<th>Action</th>
+</tr>
+
+{% for row in records %}
+<tr>
+
+<td>{{ loop.index }}</td>
+<td>{{ row[0] }}</td>
+<td>{{ row[1] }}</td>
+<td>{{ row[2] }}</td>
+<td>{{ row[3] }}</td>
+
+<!-- Diabetes -->
+<td>
+{% if row[4] == 1 %}
+<span class="yes">✔ Yes</span>
+{% else %}
+<span class="no">✘ No</span>
+{% endif %}
+</td>
+
+<!-- Hypertension -->
+<td>
+{% if row[5] == 1 %}
+<span class="yes">✔ Yes</span>
+{% else %}
+<span class="no">✘ No</span>
+{% endif %}
+</td>
+
+<td>{{ row[6] }}</td>
+<td>{{ row[7] }}</td>
+<td>{{ row[8] }}</td>
+<td>{{ row[9] }}</td>
+<td>{{ row[10] }}</td>
+<td>{{ row[11] }}</td>
+
+<!-- Status -->
+<td>
+{% set status = row[12]|trim|lower %}
+{% if status == "mild" %}
+<span class="mild">🟢 Mild</span>
+
+{% elif status == "moderate" %}
+<span class="moderate">🟡 Moderate</span>
+
+{% elif status == "severe" %}
+<span class="severe">🔴 Severe</span>
+
+{% else %}
+<span>{{ row[12] }}</span>
+{% endif %}
+</td>
+
+<td>{{ row[13] }}</td>
+
+<td>
+<button onclick="confirmDelete({{ row[0] }})">Delete</button>
+</td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endif %}
+
+<br>
+
+<a href="/dashboard">
+<button class="back-btn">⬅ Back to Dashboard</button>
+</a>
+
+</div>
+
+</body>
+</html>

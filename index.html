@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VitalSense - Home</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #000000, #1a1a1a);
+            color: white;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        /* HEADER */
+
+        header {
+            background: linear-gradient(to right, #ff5722, #ff9800);
+            padding: 20px;
+            font-size: 30px;
+            font-weight: bold;
+            box-shadow: 0 0 25px #ff5722;
+            letter-spacing: 1px;
+        }
+
+        /* CONTENT */
+
+        .content {
+            margin-top: 70px;
+            animation: fadeIn 1s ease;
+        }
+
+        h1 {
+            font-size: 46px;
+            color: #ff7043;
+        }
+
+        .highlight {
+            color: #00e5ff;
+        }
+
+        p {
+            font-size: 18px;
+            color: #cccccc;
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+
+        /* FEATURES */
+
+        .features {
+            margin-top: 40px;
+        }
+
+        .feature {
+            display: inline-block;
+            margin: 15px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.05);
+            box-shadow: 0 0 15px #ff5722;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .feature:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px #ff9800;
+        }
+
+        /* BUTTONS */
+
+        .btn {
+            padding: 14px 30px;
+            margin: 20px 10px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .start-btn {
+            background: #ff5722;
+            color: white;
+            box-shadow: 0 0 10px #ff5722;
+        }
+
+        .login-btn {
+            background: #00e5ff;
+            color: black;
+            box-shadow: 0 0 10px #00e5ff;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            opacity: 0.9;
+        }
+
+        /* GLOW EFFECT */
+
+        .glow {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,87,34,0.4), transparent);
+            top: 20%;
+            left: 10%;
+            filter: blur(100px);
+        }
+
+        .glow2 {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0,229,255,0.3), transparent);
+            bottom: 10%;
+            right: 10%;
+            filter: blur(100px);
+        }
+
+        /* FOOTER */
+
+        .footer {
+            margin-top: 100px;
+            font-size: 14px;
+            color: #888;
+        }
+
+        /* ANIMATION */
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+<div class="glow2"></div>
+
+<header>
+    🔥 VitalSense: Real-Time Health & Wellness Monitor
+</header>
+
+<div class="content">
+
+    <h1>AI-Powered <span class="highlight">Health Monitoring</span></h1>
+
+    <p>
+        Monitor vital parameters in real-time using AI and smart sensors.<br>
+        Predict patient health conditions instantly and support clinical decisions.
+    </p>
+
+    <!-- FEATURES -->
+
+    <div class="features">
+        <div class="feature">📷 Thermal Detection</div>
+        <div class="feature">📊 Health Analytics</div>
+        <div class="feature">🤖 AI Prediction</div>
+        <div class="feature">⌚ Smart Monitoring</div>
+    </div>
+
+    <!-- BUTTONS -->
+
+    <a href="/login">
+        <button class="btn login-btn">🔐 Login</button>
+    </a>
+
+    <a href="/dashboard">
+        <button class="btn start-btn">🚀 Start Monitoring</button>
+    </a>
+
+</div>
+
+<div class="footer">
+    © 2026 VitalSense | AI Healthcare System
+</div>
+
+</body>
+</html>
